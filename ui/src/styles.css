@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@source not "../dist";   /* never scan our own build output for class names */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette as CSS variables (light + dark), exposed as Tailwind tokens: bg-card, text-mut, border-line, ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --color-warnbg: var(--warnbg);
+  --color-acc: var(--acc);
+}
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+:root {
+  --bg: #f3f4f7; --card: #fff; --ink: #1b2128; --mut: #6a7380; --line: #e1e5ea; --soft: #eef1f4;
+  --ok: #17803f; --bad: #c0362c; --warn: #a86a00; --warnbg: #fff6e0; --acc: #2455d6;
+}
+.dark {
+    --bg: #101317; --card: #191d23; --ink: #e7eaee; --mut: #98a1ad; --line: #2a3039; --soft: #222831;
+    --ok: #4cc38a; --bad: #ff8f84; --warn: #e8b84a; --warnbg: #2a2412; --acc: #86a8ff;
+  }
+
+/* One accent colour per proposal type: any element with data-type exposes it as --tc. */
+[data-type="reparent"] { --tc: #2455d6 } [data-type="chow"] { --tc: #7a3fd1 } [data-type="rename"] { --tc: #0e8a8a }
+[data-type="duplicate"] { --tc: #c4571c } [data-type="create"] { --tc: #17803f } [data-type="stale"] { --tc: #8a6d00 }
+[data-type="fix_address"] { --tc: #b0306f } [data-type="reactivate"] { --tc: #17803f }
+[data-type="chow_link"] { --tc: #7a3fd1 } [data-type="retire"] { --tc: #c4571c }
+.dark [data-type="chow_link"] { --tc: #b794f4 } .dark [data-type="retire"] { --tc: #ff9a62 }
+.dark [data-type="reparent"] { --tc: #86a8ff } .dark [data-type="chow"] { --tc: #b794f4 } .dark [data-type="rename"] { --tc: #4fd1c5 }
+  .dark [data-type="duplicate"] { --tc: #ff9a62 } .dark [data-type="create"] { --tc: #4cc38a } .dark [data-type="stale"] { --tc: #e8c75a }
+  .dark [data-type="fix_address"] { --tc: #f08cb8 } .dark [data-type="reactivate"] { --tc: #4cc38a }
+
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }

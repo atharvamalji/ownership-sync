@@ -1,0 +1,606 @@
+[
+ {
+  "key": "353cbba09d924a99",
+  "type": "create",
+  "title": "Add 'Bellhaven at Union Square' (New Albany, OH) - it's on the website but has no CRM account",
+  "status": "applied",
+  "reason": "A similar account exists in New Albany under Juniper Point at a different street (240 Market St), so it was not assumed to be the same facility. Created a new account and left the Juniper Point account untouched.",
+  "decided_at": "2026-12-01 04:30:02Z",
+  "actions": [
+   {
+    "op": "create",
+    "fields": {
+     "name": "Bellhaven at Union Square",
+     "parent_id": "0015QAPLGS3FVYEEEM",
+     "billing_street": "118 Union Square Dr",
+     "billing_city": "New Albany",
+     "billing_state": "OH",
+     "billing_zip": "43054",
+     "care_type": "Assisted Living",
+     "phone": "(330) 519-9639",
+     "status": "Active",
+     "note": "Created by ownership-sync 2026-11-30 from https://analyst-assessment-production.up.railway.app/communities/bellhaven-at-union-square"
+    },
+    "save_as": "new_id"
+   }
+  ]
+ },
+ {
+  "key": "9e2b871082d2dda9",
+  "type": "create",
+  "title": "Add 'Amberly Manor' (Hudson, OH) - it's on the website but has no CRM account",
+  "status": "applied",
+  "reason": "The only other Amberly Manor in the CRM is in Colorado Springs, CO (a different state), so it is a different facility. No CRM account exists at the Hudson, OH address.",
+  "decided_at": "2026-12-01 04:31:37Z",
+  "actions": [
+   {
+    "op": "create",
+    "fields": {
+     "name": "Amberly Manor",
+     "parent_id": "0015QAPLGS3FVYEEEM",
+     "billing_street": "4390 Darrow Rd",
+     "billing_city": "Hudson",
+     "billing_state": "OH",
+     "billing_zip": "44236",
+     "care_type": "Assisted Living",
+     "phone": "(330) 228-4392",
+     "status": "Active",
+     "note": "Created by ownership-sync 2026-11-30 from https://analyst-assessment-production.up.railway.app/communities/amberly-manor"
+    },
+    "save_as": "new_id"
+   }
+  ]
+ },
+ {
+  "key": "ab7a4fc10f1bb5e2",
+  "type": "create",
+  "title": "Add 'Bellhaven of Batavia' (Batavia, OH) - it's on the website but has no CRM account",
+  "status": "applied",
+  "reason": "On the website but no CRM account exists at this address or anywhere in Batavia, and there is no look-alike.",
+  "decided_at": "2026-12-01 04:32:26Z",
+  "actions": [
+   {
+    "op": "create",
+    "fields": {
+     "name": "Bellhaven of Batavia",
+     "parent_id": "0015QAPLGS3FVYEEEM",
+     "billing_street": "2000 Hospital Dr",
+     "billing_city": "Batavia",
+     "billing_state": "OH",
+     "billing_zip": "45103",
+     "care_type": "Skilled Nursing",
+     "phone": "(231) 698-3092",
+     "status": "Active",
+     "note": "Created by ownership-sync 2026-11-30 from https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-batavia"
+    },
+    "save_as": "new_id"
+   }
+  ]
+ },
+ {
+  "key": "4f468a78e993fad1",
+  "type": "create",
+  "title": "Add 'Bellhaven of Carlisle' (Carlisle, PA) - it's on the website but has no CRM account",
+  "status": "applied",
+  "reason": "On the website but no CRM account exists at this address or anywhere in Carlisle, PA, and there is no look-alike.",
+  "decided_at": "2026-12-01 04:53:39Z",
+  "actions": [
+   {
+    "op": "create",
+    "fields": {
+     "name": "Bellhaven of Carlisle",
+     "parent_id": "0015QAPLGS3FVYEEEM",
+     "billing_street": "640 Walnut Bottom Rd",
+     "billing_city": "Carlisle",
+     "billing_state": "PA",
+     "billing_zip": "17015",
+     "care_type": "Skilled Nursing",
+     "phone": "(260) 386-7765",
+     "status": "Active",
+     "note": "Created by ownership-sync 2026-11-30 from https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-carlisle"
+    },
+    "save_as": "new_id"
+   }
+  ]
+ },
+ {
+  "key": "80db0fbb29ed8603",
+  "type": "fix_address",
+  "title": "Fix the address of 'Bellhaven of Ashtabula' to match the website",
+  "status": "applied",
+  "reason": "Same parent, city, zip, phone and administrator (Ned Green is a CRM contact), so it is the same facility. The website has the physical street; the CRM only had a PO Box.",
+  "decided_at": "2026-12-01 05:33:23Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001NXP9X46CWEPSLSV",
+    "fields": {
+     "billing_street": "3156 W Prospect Rd"
+    }
+   }
+  ]
+ },
+ {
+  "key": "7a40ae1c5d088f65",
+  "type": "fix_address",
+  "title": "Fix the address of 'Bellhaven of Portsmouth' to match the website",
+  "status": "applied",
+  "reason": "Zip digit swap (45626 vs 45662). Same street, city, parent, phone and administrator (Tanya Quinn is a CRM contact); the website zip is the source of truth.",
+  "decided_at": "2026-12-01 05:34:43Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001CF3LDWVRGL09P4F",
+    "fields": {
+     "billing_zip": "45662"
+    }
+   }
+  ]
+ },
+ {
+  "key": "9dbe653e941c5c56",
+  "type": "chow",
+  "title": "'Bellhaven of Marietta' has billing history, so keep it as is and create a new account under Bellhaven Senior Living",
+  "status": "applied",
+  "reason": "Billing history: keep the old account, create a new one",
+  "decided_at": "2026-12-01 06:18:36Z",
+  "actions": [
+   {
+    "op": "create",
+    "fields": {
+     "name": "Bellhaven of Marietta",
+     "parent_id": "0015QAPLGS3FVYEEEM",
+     "billing_street": "805 Colegate Dr",
+     "billing_city": "Marietta",
+     "billing_state": "OH",
+     "billing_zip": "45750",
+     "care_type": "Skilled Nursing",
+     "phone": "(614) 337-1967",
+     "status": "Active",
+     "note": "Created by ownership-sync {today}: CHOW from 001A34WFSUYHCRBLFT; listed on https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-marietta"
+    },
+    "save_as": "new_id"
+   },
+   {
+    "op": "patch",
+    "account_id": "001A34WFSUYHCRBLFT",
+    "fields": {
+     "chow_current_account": "$new_id"
+    }
+   }
+  ]
+ },
+ {
+  "key": "cd0a47fddbc1a912",
+  "type": "chow",
+  "title": "'Bellhaven of Tiffin' has billing history, so keep it as is and create a new account under Bellhaven Senior Living",
+  "status": "applied",
+  "reason": "Billing history: keep the old account, create a new one",
+  "decided_at": "2026-12-01 06:19:53Z",
+  "actions": [
+   {
+    "op": "create",
+    "fields": {
+     "name": "Bellhaven of Tiffin",
+     "parent_id": "0015QAPLGS3FVYEEEM",
+     "billing_street": "45 St Lawrence Dr",
+     "billing_city": "Tiffin",
+     "billing_state": "OH",
+     "billing_zip": "44883",
+     "care_type": "Skilled Nursing",
+     "phone": "(260) 589-2589",
+     "status": "Active",
+     "note": "Created by ownership-sync {today}: CHOW from 001U6RW32TY0WSXZZB; listed on https://analyst-assessment-production.up.railway.app/communities/bellhaven-of-tiffin"
+    },
+    "save_as": "new_id"
+   },
+   {
+    "op": "patch",
+    "account_id": "001U6RW32TY0WSXZZB",
+    "fields": {
+     "chow_current_account": "$new_id"
+    }
+   }
+  ]
+ },
+ {
+  "key": "228280db7ea6ee05",
+  "type": "stale",
+  "title": "'Bellhaven of Sandusky' is no longer on the website - mark it Needs Review",
+  "status": "rejected",
+  "reason": "Same address as Millstone Care of Sandusky; a CHOW link fits better",
+  "decided_at": "2026-12-01 06:25:04Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001SXSF4ELF0Z2LGDM",
+    "fields": {
+     "status": "Needs Review",
+     "note": "[ownership-sync {today}] Not listed on https://analyst-assessment-production.up.railway.app; billing history exists - needs review."
+    }
+   }
+  ]
+ },
+ {
+  "key": "ecc15671ce0d11cd",
+  "type": "chow_link",
+  "title": "'Bellhaven of Sandusky' moved to Millstone Health Partners: link it to 'Millstone Care of Sandusky' and change nothing else",
+  "status": "applied",
+  "reason": "Same address as the new owner's account; billing history is preserved",
+  "decided_at": "2026-12-01 06:34:07Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001SXSF4ELF0Z2LGDM",
+    "fields": {
+     "chow_current_account": "0017JP8Z1UQ763BVK3"
+    }
+   }
+  ]
+ },
+ {
+  "key": "0fb17f48bb35e686",
+  "type": "duplicate",
+  "title": "Erie: 2 accounts for 1 facility. Keep 'Bellhaven Shores of Erie', retire 'Harborview Shores of Erie'",
+  "status": "applied",
+  "reason": "Stale duplicate left over from a takeover.",
+  "decided_at": "2026-12-01 06:37:12Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001BLYF02K97SZLZHH",
+    "fields": {
+     "duplicate_of_account": "001CVBBCSDM7YHN220",
+     "status": "Inactive"
+    }
+   }
+  ]
+ },
+ {
+  "key": "628ba358184ac7ee",
+  "type": "duplicate",
+  "title": "Kettering: 2 accounts for 1 facility. Keep 'Kettering Care Centre', retire 'Kettering Nursing & Rehabilitation'",
+  "status": "applied",
+  "reason": "Same address, no billing history. Kept the account that carries ownership history (Harborview, taken over by Bellhaven), renamed it to the website's name and moved it to Bellhaven; retired the parentless stray as a duplicate",
+  "decided_at": "2026-12-01 06:43:21Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "0016KTS1UAWBRXS09J",
+    "fields": {
+     "duplicate_of_account": "001WR41PYNWXCAE2X4",
+     "status": "Inactive"
+    }
+   }
+  ]
+ },
+ {
+  "key": "ed5ee4534f2ae2a9",
+  "type": "rename",
+  "title": "Rename 'Kettering Care Centre' to 'Bellhaven of Kettering'",
+  "status": "applied",
+  "reason": "Same address, no billing history. Kept the account that carries ownership history (Harborview, taken over by Bellhaven), renamed it to the website's name and moved it to Bellhaven; retired the parentless stray as a duplicate",
+  "decided_at": "2026-12-01 06:43:25Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001WR41PYNWXCAE2X4",
+    "fields": {
+     "name": "Bellhaven of Kettering"
+    }
+   }
+  ]
+ },
+ {
+  "key": "d415252dfa3e57e8",
+  "type": "reparent",
+  "title": "Move 'Kettering Care Centre' from Harborview Care Group to Bellhaven Senior Living",
+  "status": "applied",
+  "reason": "Same address, no billing history. Kept the account that carries ownership history (Harborview, taken over by Bellhaven), renamed it to the website's name and moved it to Bellhaven; retired the parentless stray as a duplicate",
+  "decided_at": "2026-12-01 06:43:31Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001WR41PYNWXCAE2X4",
+    "fields": {
+     "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+   }
+  ]
+ },
+ {
+  "key": "ab2f3f75076f87ed",
+  "type": "duplicate",
+  "title": "Monroe: 2 accounts for 1 facility. Keep 'Bellhaven Gardens of Monroe', retire 'Cedar Trail of Monroe'",
+  "status": "applied",
+  "reason": "Stale duplicate left over from a takeover",
+  "decided_at": "2026-12-01 06:53:13Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "0011AB44D05WLA9HTX",
+    "fields": {
+     "duplicate_of_account": "001U1750VLVJAGG1S5",
+     "status": "Inactive"
+    }
+   }
+  ]
+ },
+ {
+  "key": "8aea13e9b2fb95ea",
+  "type": "duplicate",
+  "title": "Monroe: 2 accounts for 1 facility. Keep 'Bellhaven Gardens of Monroe', retire 'Monroe Gardens Care Center'",
+  "status": "applied",
+  "reason": "Stale duplicate left over from a takeover",
+  "decided_at": "2026-12-01 06:53:13Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "00159PL81N38KM4FHM",
+    "fields": {
+     "duplicate_of_account": "001U1750VLVJAGG1S5",
+     "status": "Inactive"
+    }
+   }
+  ]
+ },
+ {
+  "key": "56e48387c7e21c20",
+  "type": "duplicate",
+  "title": "Owosso: 2 accounts for 1 facility. Keep 'Bellhaven of Owosso', retire 'Bellhaven of Owosso'",
+  "status": "applied",
+  "reason": "Two identical-name records at the same address under Bellhaven. Kept the one whose phone and administrator match the website; retired the other as a duplicate. No billing history on either.",
+  "decided_at": "2026-12-01 06:55:45Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001QU150PM4Z15UA71",
+    "fields": {
+     "duplicate_of_account": "001EGU7BMJ942ZTRE6",
+     "status": "Inactive"
+    }
+   }
+  ]
+ },
+ {
+  "key": "6ecfb873979fc8a0",
+  "type": "duplicate",
+  "title": "Port Clinton: 2 accounts for 1 facility. Keep 'Bellhaven of Port Clinton', retire 'Harborview Nursing & Rehab of Port Clinton'",
+  "status": "applied",
+  "reason": "Harborview left-over record from the takeover at the same address; kept the Bellhaven account listed on the website, whose administrator matches. No billing history, so it is retired as a duplicate",
+  "decided_at": "2026-12-01 06:57:53Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001JD2MWRA74LTSN24",
+    "fields": {
+     "duplicate_of_account": "001UELXDAKFRKB8932",
+     "status": "Inactive"
+    }
+   }
+  ]
+ },
+ {
+  "key": "a97d037d00304533",
+  "type": "rename",
+  "title": "Rename 'Arbors at Bellhaven Dayton' to 'The Arbors at Bellhaven - Dayton'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 06:58:23Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "0010KJFP601YNTZVDA",
+    "fields": {
+     "name": "The Arbors at Bellhaven - Dayton"
+    }
+   }
+  ]
+ },
+ {
+  "key": "03b470119d7fdcba",
+  "type": "rename",
+  "title": "Rename 'Bellhaven Health Care Center of Ashland' to 'Bellhaven Healthcare Centre of Ashland'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 06:59:00Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001RJ0D7Z5MAZN5HX5",
+    "fields": {
+     "name": "Bellhaven Healthcare Centre of Ashland"
+    }
+   }
+  ]
+ },
+ {
+  "key": "d1a54a9d19720231",
+  "type": "rename",
+  "title": "Rename 'Bellhaven Rehab and Nursing of Grove City' to 'Bellhaven Rehabilitation & Nursing of Grove City'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 07:00:21Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001TZCSTBZFM6K5BGN",
+    "fields": {
+     "name": "Bellhaven Rehabilitation & Nursing of Grove City"
+    }
+   }
+  ]
+ },
+ {
+  "key": "591b782ede4f846c",
+  "type": "rename",
+  "title": "Rename 'Bellhaven of Sycamore Ridge' to 'Bellhaven at Sycamore Ridge'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 07:00:58Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "00191H7JR16471SZ34",
+    "fields": {
+     "name": "Bellhaven at Sycamore Ridge"
+    }
+   }
+  ]
+ },
+ {
+  "key": "11c0c012888a286d",
+  "type": "rename",
+  "title": "Rename 'Cedar Trail of Zanesville' to 'Bellhaven of Zanesville'",
+  "status": "applied",
+  "reason": "Cedar Trail facility taken over by Bellhaven: same address, and the CRM administrator matches the website's. No billing history, so the existing account is renamed and re-parented directly",
+  "decided_at": "2026-12-01 07:01:58Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001H1JMVZWP46D5VUF",
+    "fields": {
+     "name": "Bellhaven of Zanesville"
+    }
+   }
+  ]
+ },
+ {
+  "key": "c4021f070ab5f92c",
+  "type": "reparent",
+  "title": "Move 'Cedar Trail of Zanesville' from Cedar Trail Communities to Bellhaven Senior Living",
+  "status": "applied",
+  "reason": "Cedar Trail facility taken over by Bellhaven: same address, and the CRM administrator matches the website's. No billing history, so the existing account is renamed and re-parented directly",
+  "decided_at": "2026-12-01 07:01:58Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001H1JMVZWP46D5VUF",
+    "fields": {
+     "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+   }
+  ]
+ },
+ {
+  "key": "bec9c0d522a4bd82",
+  "type": "rename",
+  "title": "Rename 'Chesterton Senior Commons' to 'Bellhaven of Chesterton'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 07:02:25Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "0013NUZQHQUEZ8DXEG",
+    "fields": {
+     "name": "Bellhaven of Chesterton"
+    }
+   }
+  ]
+ },
+ {
+  "key": "d7cec30df3b27271",
+  "type": "rename",
+  "title": "Rename 'Riverbend Manor Care Center' to 'Bellhaven of Chagrin Falls'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 07:02:46Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001RJU1X4NBWC1Q0G7",
+    "fields": {
+     "name": "Bellhaven of Chagrin Falls"
+    }
+   }
+  ]
+ },
+ {
+  "key": "8d998d2d76205d12",
+  "type": "rename",
+  "title": "Rename 'Sunny Acres Retirement Home' to 'Bellhaven Willow Creek'",
+  "status": "applied",
+  "reason": "Website name is the source of truth",
+  "decided_at": "2026-12-01 07:03:03Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "0017MN2JYAJBDS8WQZ",
+    "fields": {
+     "name": "Bellhaven Willow Creek"
+    }
+   }
+  ]
+ },
+ {
+  "key": "b0e0ed58f30dabca",
+  "type": "reparent",
+  "title": "Move 'Bellhaven Crossings of Lima' from Harborview Care Group to Bellhaven Senior Living",
+  "status": "applied",
+  "reason": "Facility now belongs to Bellhaven (takeover)",
+  "decided_at": "2026-12-01 07:14:55Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001LGFPBJY4N9MB6KL",
+    "fields": {
+     "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+   }
+  ]
+ },
+ {
+  "key": "ea77b7eede214b08",
+  "type": "reparent",
+  "title": "Move 'Bellhaven Meadows of Findlay' from (none) to Bellhaven Senior Living",
+  "status": "applied",
+  "reason": "Facility now belongs to Bellhaven (takeover)",
+  "decided_at": "2026-12-01 07:15:33Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "001UKEFGADQ8YCZ4YM",
+    "fields": {
+     "parent_id": "0015QAPLGS3FVYEEEM"
+    }
+   }
+  ]
+ },
+ {
+  "key": "66ff9411f41c432f",
+  "type": "stale",
+  "title": "'Bellhaven Care Center of Alliance' is no longer on the website - mark it Inactive",
+  "status": "applied",
+  "reason": "No longer listed on the website",
+  "decided_at": "2026-12-01 07:16:27Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "00116ETS45BL7DTQP7",
+    "fields": {
+     "status": "Inactive",
+     "note": "[ownership-sync {today}] Not listed on https://analyst-assessment-production.up.railway.app; no billing history."
+    }
+   }
+  ]
+ },
+ {
+  "key": "07ba5c9bbd5e47de",
+  "type": "stale",
+  "title": "'Bellhaven of Coldwater' is no longer on the website - mark it Inactive",
+  "status": "applied",
+  "reason": "No longer listed on the website",
+  "decided_at": "2026-12-01 07:16:29Z",
+  "actions": [
+   {
+    "op": "patch",
+    "account_id": "0016PVXH4B25HWR7QE",
+    "fields": {
+     "status": "Inactive",
+     "note": "[ownership-sync {today}] Not listed on https://analyst-assessment-production.up.railway.app; no billing history."
+    }
+   }
+  ]
+ }
+]

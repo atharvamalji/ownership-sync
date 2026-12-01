@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ownership Sync - Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1b2128;--mut:#6a7380;--line:#e1e5ea;--soft:#eef1f4;
+  --ok:#17803f;--bad:#c0362c;--warn:#a86a00;--warnbg:#fff6e0;--acc:#2455d6;--shadow:0 1px 2px rgba(20,30,40,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1e24;--ink:#e7eaee;--mut:#98a1ad;--line:#2b313a;--soft:#232830;
+  --ok:#4cc38a;--bad:#ff8f84;--warn:#e8b84a;--warnbg:#2a2412;--acc:#86a8ff;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+/* ---------- header ---------- */
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.hin{max-width:1040px;margin:0 auto;padding:14px 20px 0}
+.row1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:650}
+.badge{font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--mut)}
+.badge.live{background:var(--bad);color:#fff}
+.sub{color:var(--mut);font-size:12.5px;margin:2px 0 10px}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--mut)}
+.bar{flex:1;max-width:320px;height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{padding:8px 12px;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;font-weight:550;white-space:nowrap}
+.tabs a.on{color:var(--ink);border-color:var(--acc)}
+.tabs a span{margin-left:4px;font-weight:500;background:var(--soft);padding:0 6px;border-radius:9px;font-size:12px}
+/* ---------- toolbar ---------- */
+main{max-width:1040px;margin:0 auto;padding:16px 20px 80px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{padding:3px 11px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-size:12.5px;background:var(--card)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip small{opacity:.65;margin-left:3px}
+.bulk{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.bulk label{display:flex;gap:6px;align-items:center;color:var(--mut)}.bulk .sp{flex:1}
+/* ---------- buttons ---------- */
+button{font:inherit;font-weight:550;padding:6px 14px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--soft)}button:disabled{opacity:.45;cursor:default}
+button.ok{background:var(--ok);border-color:var(--ok);color:#fff}button.ok:hover{filter:brightness(1.08)}
+button.no{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+/* ---------- card ---------- */
+.card{--tc:var(--acc);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:9px;
+  padding:13px 16px;margin-bottom:10px;box-shadow:var(--shadow);transition:opacity .35s,transform .35s,max-height .45s,margin .45s,padding .45s}
+.card.gone{opacity:0;transform:translateX(24px);max-height:0!important;margin:0;padding-top:0;padding-bottom:0;overflow:hidden;border-width:0}
+.card[data-type=reparent]{--tc:#2455d6}.card[data-type=chow]{--tc:#7a3fd1}.card[data-type=rename]{--tc:#0e8a8a}
+.card[data-type=duplicate]{--tc:#c4571c}.card[data-type=create]{--tc:#17803f}.card[data-type=stale]{--tc:#8a6d00}
+.card[data-type=fix_address]{--tc:#b0306f}.card[data-type=reactivate]{--tc:#17803f}
+.head{display:flex;gap:10px;align-items:flex-start}
+.head input{margin-top:4px}.head .t{flex:1;font-weight:600;font-size:14.5px}
+.pill{font-size:11px;font-weight:650;padding:2px 9px;border-radius:10px;color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,transparent);white-space:nowrap}
+.flagnote{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:var(--ink);border-radius:7px;padding:7px 11px;margin:9px 0 2px;font-size:13px}
+.flagnote b{color:var(--warn)}
+.keep{display:flex;gap:8px;align-items:center;margin-top:9px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.acts{display:flex;gap:8px;margin-top:11px;align-items:center;flex-wrap:wrap}
+.st{font-size:11.5px;color:var(--mut);background:var(--soft);padding:2px 9px;border-radius:10px}
+.msg{font-size:13px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.card.done .acts button{display:none}
+details{margin-top:10px;flex-basis:100%}summary{cursor:pointer;color:var(--acc);font-size:13px;font-weight:550;user-select:none}
+.dbody{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.diff div{padding:2px 0}.f{color:var(--mut)}.old{color:var(--bad);text-decoration:line-through}.new{color:var(--ok);font-weight:600}
+.why{color:var(--mut);font-size:13px;margin:5px 0}.why b{color:var(--ink)}
+.tag{font-size:11px;padding:0 7px;border:1px solid var(--line);border-radius:9px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--mut);font-weight:600}
+.empty{text-align:center;color:var(--mut);padding:56px 20px}.empty big{display:block;font-size:30px;margin-bottom:6px}
+/* ---------- toast ---------- */
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:30;max-width:min(420px,92vw)}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:in .2s}
+.toast.bad{background:var(--bad);color:#fff}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:640px){.head{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="hin">
+  <div class="row1"><h1>Ownership Sync</h1>
+    <span class="badge {{ '' if is_local else 'live' }}">{{ 'LOCAL MOCK CRM' if is_local else 'LIVE CRM' }}</span></div>
+  <div class="sub">Nothing is written to <code>{{ crm_base }}</code> until you approve it.</div>
+  {% set decided = counts.get('applied',0) + counts.get('rejected',0) %}
+  {% set total = decided + counts.get('pending',0) + counts.get('blocked',0) + counts.get('failed',0) %}
+  <div class="prog"><div class="bar"><i id="barfill" style="width:{{ (100*decided/total)|round if total else 0 }}%"></i></div>
+    <span id="progtxt">{{ decided }} of {{ total }} decided</span></div>
+  <div class="tabs">{% for s in statuses %}
+    <a class="{{ 'on' if s==status }}" href="/classic?status={{s}}{{ '&type='+type if type }}">{{ s|capitalize }}<span data-count="{{s}}">{{ counts.get(s,0) }}</span></a>{% endfor %}</div>
+</div></header>
+<main>
+  {% if types %}<div class="tools">
+    <a class="chip {{ '' if type else 'on' }}" href="/classic?status={{status}}">All<small>{{ type_counts.values()|sum }}</small></a>
+    {% for t in types %}{% if type_counts.get(t) or t==type %}<a class="chip {{ 'on' if t==type }}" href="/classic?status={{status}}&type={{t}}">{{ t }}<small>{{ type_counts.get(t,0) }}</small></a>{% endif %}{% endfor %}
+  </div>{% endif %}
+  {% if rows and status in ('pending','failed') %}
+  <div class="bulk"><label><input type="checkbox" id="all"> Select all shown</label><span class="sp"></span>
+    <button class="no" onclick="bulk('reject')">Reject selected</button>
+    <button class="ok" onclick="bulk('approve')">Approve selected</button></div>{% endif %}
+
+{% for p in rows %}{% set ev = p.evidence %}
+<div class="card {{ 'flag' if p.risk=='review' }}" data-type="{{p.type}}" id="c-{{p.key}}">
+  <div class="head">
+    {% if status in ('pending','failed') %}<input type="checkbox" class="sel" value="{{p.key}}">{% endif %}
+    <div class="t">{{ p.title }}</div><span class="pill">{{ p.type }}</span>
+  </div>
+  {% if ev.review_notes %}<div class="flagnote"><b>Check this:</b> {{ ev.review_notes[0] }}</div>
+  {% elif p.risk=='review' %}<div class="flagnote"><b>Check this:</b> a person should confirm this one.</div>{% endif %}
+  {% if ev.cluster and p.status=='pending' %}
+  <div class="keep">Real account for this address:
+    <select onchange="swap('{{ ev.loc_key|replace("'","\\'") }}', this)" data-cur="{{ ev.survivor_id }}">
+      {% for a in ev.cluster %}<option value="{{a.account_id}}" {{ 'selected' if a.account_id==ev.survivor_id }}>{{ a.name }} - {{ a.parent_name }}</option>{% endfor %}
+    </select></div>{% endif %}
+  <div class="acts">
+    {% if p.status in ('pending','failed') %}
+      <button class="ok" onclick="act('approve','{{p.key}}')">{{ 'Retry' if p.status=='failed' else 'Approve' }}</button>
+      <button class="no" onclick="act('reject','{{p.key}}')">Reject</button>
+    {% elif p.status=='blocked' %}<button class="no" onclick="act('reject','{{p.key}}')">Reject</button>
+    {% elif p.status=='rejected' %}<button onclick="act('reopen','{{p.key}}')">Reopen</button>{% endif %}
+    <span class="st">{{ p.status }}</span><span class="msg" id="m-{{p.key}}">
+      {% if p.result %}{% if p.result.log %}{{ p.result.log|join('; ') }}{% endif %}{{ p.result.reason or p.result.error or '' }}{% endif %}</span>
+    <details><summary>Details</summary><div class="dbody">
+      <div class="diff">{% for c in p.changes %}<div><span class="f">{{ c.account }} &middot; {{ c.field }}:</span>
+        {% if c.old %}<span class="old">{{ c.old }}</span> &rarr; {% endif %}<span class="new">{{ c.new }}</span></div>{% endfor %}</div>
+      {% if ev.match %}<div class="why"><b>Why it matched:</b> {{ ev.match.reason }} <span class="tag">{{ ev.match.tier }}</span></div>{% endif %}
+      {% for n in (ev.review_notes or [])[1:] %}<div class="why">{{ n }}</div>{% endfor %}
+      {% if ev.billing %}<div class="why"><b>Billing:</b> revenue ${{ '{:,}'.format(ev.billing.lifetime_revenue) }}, outstanding AR ${{ '{:,}'.format(ev.billing.outstanding_ar) }}
+        {% if ev.billing.rule %}&mdash; <i>{{ ev.billing.rule }}</i>{% endif %}</div>{% endif %}
+      {% if ev.rejected_candidates %}<div class="why"><b>Ruled out:</b> {{ ev.rejected_candidates|join('; ') }}</div>{% endif %}
+      {% if ev.website %}<table><tr><th colspan="2">Website listing</th></tr><tr><td>{{ ev.website.name }}</td>
+        <td>{{ ev.website.street }}, {{ ev.website.city }}, {{ ev.website.state }} {{ ev.website.zip }} &middot; {{ ev.website.care|join(', ') }} &middot; <a href="{{ ev.website.url }}" target="_blank" rel="noopener">page</a></td></tr></table>{% endif %}
+      {% if ev.crm %}<table><tr><th>CRM role</th><th>Account</th><th>Parent</th><th>Address</th><th>Status</th><th>Revenue</th><th>AR</th></tr>
+        {% for a in ev.crm %}<tr><td>{{ a.role }}</td><td>{{ a.name }}<br><span class="f">{{ a.account_id }}</span></td><td>{{ a.parent_name or '(none)' }}</td>
+          <td>{{ a.billing_street }}, {{ a.billing_city }} {{ a.billing_state }} {{ a.billing_zip }}</td><td>{{ a.status }}</td>
+          <td>{{ '{:,}'.format(a.lifetime_revenue) }}</td><td>{{ '{:,}'.format(a.outstanding_ar) }}</td></tr>{% endfor %}</table>{% endif %}
+    </div></details>
+  </div>
+</div>
+{% else %}<div class="empty"><big>{{ '✓' if status=='pending' else '·' }}</big>
+  {{ 'Nothing left to review.' if status=='pending' else 'No ' + status + ' proposals' }}{{ ' of type ' + type if type }}.</div>{% endfor %}
+</main>
+<div id="toasts"></div>
+<script>
+const VIEW='{{ status }}';
+function toast(msg,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=msg;
+  document.getElementById('toasts').append(t);setTimeout(()=>t.remove(),bad?7000:3800)}
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});return r.json()}
+async function refreshCounts(){const c=await (await fetch('/api/counts')).json();
+  document.querySelectorAll('[data-count]').forEach(e=>e.textContent=c[e.dataset.count]||0);
+  const d=(c.applied||0)+(c.rejected||0),t=d+(c.pending||0)+(c.blocked||0)+(c.failed||0);
+  document.getElementById('progtxt').textContent=d+' of '+t+' decided';
+  document.getElementById('barfill').style.width=(t?Math.round(100*d/t):0)+'%'}
+function settle(r){const c=document.getElementById('c-'+r.key);if(!c)return;
+  const m=document.getElementById('m-'+r.key);
+  if(r.ok){c.classList.add('done');c.style.maxHeight=c.offsetHeight+'px';
+    if(VIEW==='pending'||VIEW==='failed'||VIEW==='rejected'&&r.status==='pending')setTimeout(()=>{c.classList.add('gone');setTimeout(()=>c.remove(),500)},700);
+    else c.querySelector('.st').textContent=r.status;}
+  else if(m){m.textContent=r.message;m.className='msg bad'}
+  toast(r.message,!r.ok)}
+async function act(a,key){const r=await post('/api/'+a+'/'+key);settle(r);refreshCounts()}
+document.getElementById('all')&&document.getElementById('all').addEventListener('change',e=>document.querySelectorAll('.sel').forEach(c=>c.checked=e.target.checked));
+async function bulk(a){const keys=[...document.querySelectorAll('.sel:checked')].map(c=>c.value);
+  if(!keys.length){toast('Select at least one proposal first.',true);return}
+  if(!confirm((a==='approve'?'Approve and WRITE ':'Reject ')+keys.length+' proposal(s)?'))return;
+  const res=await post('/api/bulk',{action:a,keys});res.forEach(r=>{const c=document.getElementById('c-'+r.key);if(r.ok)settle(r);else if(c)settle(r)});
+  refreshCounts();toast(res.filter(r=>r.ok).length+' of '+res.length+' done',res.some(r=>!r.ok))}
+async function swap(loc,sel){const prev=sel.dataset.cur;
+  const r=await post('/api/survivor',{loc_key:loc,account_id:sel.value});
+  if(!r.ok){sel.value=prev;toast(r.message,true);return}
+  toast(r.message);setTimeout(()=>location.reload(),700)}
+</script></body></html>

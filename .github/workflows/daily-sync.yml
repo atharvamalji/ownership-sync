@@ -1,0 +1,46 @@
+# Daily proposal generation. This job NEVER writes to the CRM - it only records new proposals.
+# A human then runs `py review.py` and approves/rejects them.
+#
+# State: the decision DB (what was already approved/rejected) must survive between runs or every day would
+# re-propose everything. Here it is carried between runs with actions/cache; in production put it on a
+# shared DB/volume instead (GitHub caches can be evicted after 7 days without use).
+name: daily-sync
+on:
+  schedule:
+    - cron: "0 11 * * *"        # 11:00 UTC daily (06:00 US Eastern)
+  workflow_dispatch: {}
+
+concurrency: { group: daily-sync, cancel-in-progress: false }
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Run unit tests (fail fast if the rules are broken)
+        run: python -m unittest discover -s tests -t .
+      - name: Restore decision DB
+        uses: actions/cache/restore@v4
+        with:
+          path: data/bellhaven-live.db
+          key: decisions-${{ github.run_id }}
+          restore-keys: decisions-
+      - name: Generate proposals
+        env:
+          CRM_BASE: ${{ vars.CRM_BASE }}          # repo variable
+          CRM_TOKEN: ${{ secrets.CRM_TOKEN }}     # repo secret - never committed
+        run: python sync.py --operator bellhaven --db data/bellhaven-live.db
+      - name: Save decision DB
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/bellhaven-live.db
+          key: decisions-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with: { name: proposals-db, path: data/bellhaven-live.db }
+
+# Equivalent plain cron (on a server):
+#   0 11 * * *  cd /opt/ownership-sync && CRM_BASE=... CRM_TOKEN=... python sync.py >> sync.log 2>&1
