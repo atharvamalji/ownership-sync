@@ -59,6 +59,8 @@ export interface Proposal {
   evidence: Evidence;
   result?: Result | null;
   reason?: string | null;          // the reviewer's stated reason for the decision
+  // what was decided on the mock run for this same card (a hint only; the reviewer still decides)
+  rehearsal?: { decision: "applied" | "rejected"; reason: string; matched_by: "key" | "subject"; same_writes: boolean };
 }
 
 export interface Summary {
@@ -66,6 +68,7 @@ export interface Summary {
   crm_base: string;
   is_local: boolean;
   operator: string;
+  rehearsal?: number;               // how many earlier (mock) decisions were loaded as hints
 }
 
 export interface ActResult { key?: string; ok: boolean; status?: Status; message: string }

@@ -38,6 +38,7 @@ export function Row({ p, selected, checked, selectable, onSelect, onCheck }: Row
         <div className="mt-1 flex items-center gap-2">
           <span className={pill}>{p.type}</span>
           {p.risk === "review" && <span className="text-[11.5px] font-bold text-warn">⚑ check</span>}
+          {p.rehearsal && <span className="text-[11.5px] text-mut">rehearsed: {p.rehearsal.decision === "applied" ? "approve" : "reject"}</span>}
         </div>
       </div>
     </div>
@@ -387,6 +388,19 @@ export function Detail({ p, busy, siblings, onSelect, onGroupAct, reason, onReas
       <footer className="sticky bottom-0 mt-8 border-t border-line bg-bg py-3">
         {canDecide && (
           <div className="mb-3">
+            {p.rehearsal && (
+              <div className="mb-2 text-sm">
+                <span className="text-mut">Rehearsal on the mock: </span>
+                <b>{p.rehearsal.decision === "applied" ? "approved" : "rejected"}</b>
+                {p.rehearsal.reason && <span className="text-mut"> - {p.rehearsal.reason} </span>}
+                {p.rehearsal.reason && (
+                  <button type="button" className="text-acc underline" onClick={() => onReason(p.rehearsal!.reason)}>Use this reason</button>
+                )}
+                {!p.rehearsal.same_writes && (
+                  <p className="mt-1 text-warn">This card's writes differ from the rehearsal card. Read it again before deciding.</p>
+                )}
+              </div>
+            )}
             <label htmlFor="reason" className="mb-1 block text-sm font-medium">
               Your reason <span className="font-normal text-mut">(required to approve or reject)</span>
             </label>

@@ -18,7 +18,7 @@ out = config.ROOT / "data"
 out.mkdir(exist_ok=True)
 
 (out / "decisions.json").write_text(json.dumps(
-    [{"key": r["key"], "type": r["type"], "title": r["title"], "status": r["status"], "reason": r.get("reason") or "",
+    [{"key": r["key"], "type": r["type"], "subject": r["subject"], "title": r["title"], "status": r["status"], "reason": r.get("reason") or "",
       "decided_at": r["decided_at"], "actions": r["actions"]} for r in rows], indent=1))
 
 lines = ["| # | Decision | Type | Proposal | Reason |", "|---|---|---|---|---|"]

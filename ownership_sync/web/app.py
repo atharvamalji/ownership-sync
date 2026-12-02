@@ -7,6 +7,7 @@ from flask import Flask, jsonify, render_template, request, send_from_directory
 from .. import apply as applier
 from .. import config, pipeline
 from ..crm import Crm
+from ..rehearsal import Rehearsal
 from ..store import Store
 
 DIST = Path(__file__).resolve().parents[2] / "ui" / "dist"      # built React app (npm run build in ui/)
@@ -14,11 +15,12 @@ MIN_REASON = 4                                                   # characters; a
 STATUSES = ["pending", "applied", "rejected", "blocked", "failed", "superseded"]
 
 
-def create_app(operator_key="bellhaven", db_path=None, crm=None):
+def create_app(operator_key="bellhaven", db_path=None, crm=None, rehearsal=None):
     app = Flask(__name__, static_folder=str(DIST), static_url_path="/static-ui")
     operator = importlib.import_module(f"operators.{operator_key}")      # fail fast on a bad operator
     store = Store(db_path or config.default_db_path(operator_key))
     crm = crm or Crm()
+    rehearsal = rehearsal or Rehearsal()          # empty unless review.py loads the mock run's decisions
 
     @app.get("/")
     def spa():
@@ -33,11 +35,11 @@ def create_app(operator_key="bellhaven", db_path=None, crm=None):
     @app.get("/api/summary")
     def summary():
         return jsonify(counts=store.counts(), crm_base=config.CRM_BASE, is_local=config.IS_LOCAL_CRM,
-                       operator=operator.NAME)
+                       operator=operator.NAME, rehearsal=len(rehearsal))
 
     @app.get("/api/proposals")
     def proposals():
-        return jsonify(store.list(status=request.args.get("status") or None))
+        return jsonify(rehearsal.attach(store.list(status=request.args.get("status") or None)))
 
     @app.get("/classic")
     def index():

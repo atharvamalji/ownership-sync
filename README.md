@@ -12,7 +12,7 @@ py local-crm/mock_server.py            # local copy of the CRM (121 accounts) on
 py sync.py                             # scrape the site + match against the CRM -> records proposals (never writes to the CRM)
 py review.py                           # review app at http://127.0.0.1:5000 (approve / reject; approvals write to the CRM)
 py export_decisions.py                 # every decision with its reason -> data/decisions.md and data/decisions.json
-py -m unittest discover -s tests -t .  # 81 tests
+py -m unittest discover -s tests -t .  # 89 tests
 ```
 
 The default target is the **local mock**. To use the real CRM set `CRM_BASE` and `CRM_TOKEN` (environment or `.env`,
@@ -88,6 +88,13 @@ They only disagree for an account that owes money but has no revenue; the snapsh
 * Accounts already retired or preserved by a CHOW are excluded from matching, so the tool never re-touches its own work.
 * Cards of one facility are grouped; "Approve all" applies them in a safe order and stops at the first problem.
 
+## Rehearse on the mock, then review the real CRM with hints
+Run the whole review on the local mock first, then `py export_decisions.py`. When you later start `py review.py` against the
+real CRM, every still-open card that matches a rehearsed decision shows **"Rehearsal on the mock: approved - <reason>"**
+with a *Use this reason* button (matched by proposal key, or by type + subject when a card was regenerated). A card whose
+writes differ from the rehearsal one is called out. The hints are display only: nothing is decided or written until you
+click, and a hint never counts as the required reason. `py review.py --no-rehearsal` turns them off.
+
 ## Daily schedule
 `.github/workflows/daily-sync.yml` (cron 11:00 UTC, also a plain cron line in its comments). It runs the tests, then
 `sync.py`, which only records proposals. The decision database must persist between runs (the workflow uses a cache as a
@@ -99,7 +106,7 @@ operators/bellhaven.py     everything operator-specific (name, site, parent acco
 ownership_sync/            crm.py  sources/  normalize.py  match.py  rules/  pipeline.py  store.py  apply.py  web/
 ui/                        React + TypeScript + Tailwind source (dist/ is the committed build)
 local-crm/                 snapshot.json (read-only copy of the sandbox CRM) + mock_server.py + snapshot.py
-tests/                     81 tests (run against the snapshot and an in-process mock CRM)
+tests/                     89 tests (run against the snapshot and an in-process mock CRM)
 sync.py  review.py  export_decisions.py
 data/decisions.md|json     the decisions made on the mock, with reasons
 WRITEUP.md                 approach, AI use, what's next

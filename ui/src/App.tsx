@@ -177,7 +177,7 @@ export default function App() {
           <span className={` px-2.5 py-0.5 text-[11px] font-bold tracking-wide ${live ? "bg-bad text-white" : "bg-soft text-mut"}`}>
             {summary ? (live ? "LIVE CRM" : "LOCAL MOCK CRM") : "…"}
           </span>
-          <span className="text-[12.5px] text-mut">{summary?.operator} · nothing is written until you approve</span>
+          <span className="text-[12.5px] text-mut">{summary?.operator} · nothing is written until you approve{summary?.rehearsal ? ` · rehearsal hints: ${summary.rehearsal} earlier decisions` : ""}</span>
           <button className={`${btn} ml-auto`} onClick={toggleTheme} aria-label="Toggle light and dark mode">
             {dark ? "☀ Light" : "☾ Dark"}
           </button>
