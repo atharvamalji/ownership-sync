@@ -4,6 +4,11 @@ Keeps CRM **facility -> parent company** links accurate. It compares an operator
 with the CRM, proposes fixes **with evidence**, and writes **only what a human approves**. Built for the Bellhaven
 take-home exercise (a fictional operator), but nothing operator-specific lives in the code: it is all in `operators/`.
 
+![The review app: a proposal with its evidence, applied to the live CRM copy](docs/assets/dashboard.jpg)
+
+*The review app after the live run: every proposal is listed with its evidence, flagged when a judgment call is needed
+(here Sandusky, a likely sale), and written to the CRM only after a human approves it.*
+
 ## Quick start
 
 ```powershell
