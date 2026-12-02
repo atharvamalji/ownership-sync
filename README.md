@@ -9,6 +9,16 @@ take-home exercise (a fictional operator), but nothing operator-specific lives i
 *The review app after the live run: every proposal is listed with its evidence, flagged when a judgment call is needed
 (here Sandusky, a likely sale), and written to the CRM only after a human approves it.*
 
+**See the final state exactly as submitted** (no setup, no CRM needed):
+
+```powershell
+pip install -r requirements.txt
+py review.py --submitted               # http://127.0.0.1:5000 - 30 applied, 0 pending, each with its evidence and reason
+```
+
+This opens `data/submitted.db`, a copy of the decision store from the run on the live CRM copy. The corrected CRM itself is
+the graded end state; this is the record of how it got there. To run the pipeline yourself, use the quick start below.
+
 ## Quick start
 
 ```powershell
