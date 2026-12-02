@@ -88,12 +88,13 @@ They only disagree for an account that owes money but has no revenue; the snapsh
 * Accounts already retired or preserved by a CHOW are excluded from matching, so the tool never re-touches its own work.
 * Cards of one facility are grouped; "Approve all" applies them in a safe order and stops at the first problem.
 
-## Rehearse on the mock, then review the real CRM with hints
-Run the whole review on the local mock first, then `py export_decisions.py`. When you later start `py review.py` against the
-real CRM, every still-open card that matches a rehearsed decision shows **"Rehearsal on the mock: approved - <reason>"**
+## Optional: rehearse on the mock, then review the real CRM with hints
+Off by default. Run the whole review on the local mock first, then `py export_decisions.py`. Starting `py review.py --rehearsal`
+then shows, on every still-open card that matches an earlier decision, **"Rehearsal on the mock: approved - <reason>"**
 with a *Use this reason* button (matched by proposal key, or by type + subject when a card was regenerated). A card whose
-writes differ from the rehearsal one is called out. The hints are display only: nothing is decided or written until you
-click, and a hint never counts as the required reason. `py review.py --no-rehearsal` turns them off.
+writes differ from the earlier one is called out. The hints are display only: nothing is decided or written until you
+click, and a hint never counts as the required reason. `py practice.py` starts a throwaway mock with hints on, for
+rehearsing a demo. (`data/decisions.json` in this repo holds the decisions made on the live CRM copy.)
 
 ## Daily schedule
 `.github/workflows/daily-sync.yml` (cron 11:00 UTC, also a plain cron line in its comments). It runs the tests, then

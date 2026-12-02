@@ -5,7 +5,7 @@ real one (it overrides CRM_BASE/CRM_TOKEN even if your .env points at the live C
   py practice.py reset    same (back to the beginning, for another take)
   py practice.py stop     stop both and remove the practice database
 
-Your main mock (:4010) and app (:5000) are never touched. Rehearsal hints are shown if data/decisions.json exists.
+Your main mock (:4010) and app (:5000) are never touched. Rehearsal hints are shown (from data/decisions.json, if it exists).
 """
 import os
 import subprocess
@@ -39,7 +39,7 @@ def start():
     mock = subprocess.Popen([sys.executable, str(ROOT / "local-crm" / "mock_server.py")], **quiet)
     time.sleep(2)
     subprocess.run([sys.executable, str(ROOT / "sync.py"), "--db", str(DB)], env=ENV, check=True)   # records proposals locally only
-    app = subprocess.Popen([sys.executable, str(ROOT / "review.py"), "--port", "5001", "--db", str(DB)], **quiet)
+    app = subprocess.Popen([sys.executable, str(ROOT / "review.py"), "--port", "5001", "--db", str(DB), "--rehearsal"], **quiet)
     PIDS.write_text(f"{mock.pid}\n{app.pid}\n")
     time.sleep(3)
     print("\nPractice ready:  http://127.0.0.1:5001   (throwaway mock CRM on :4019)")
